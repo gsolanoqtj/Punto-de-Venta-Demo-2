@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Cart } from "@/components/pos/Cart";
 import { ProductGrid } from "@/components/pos/ProductGrid";
@@ -15,6 +16,7 @@ function PosContent() {
   const { items: products, loading, refresh } = useProducts();
   const { dispatch } = useCart();
   const { showToast } = useToast();
+  const router = useRouter();
   const [filters, setFilters] = useState(EMPTY_PRODUCT_FILTERS);
 
   const filtered = useMemo(() => filterProducts(products, filters), [products, filters]);
@@ -26,6 +28,7 @@ function PosContent() {
   async function handleSaleCompleted(sale: Sale) {
     await refresh();
     showToast(`Venta ${sale.correlativo} registrada`);
+    router.push(`/ventas/detalle?id=${sale.id}`);
   }
 
   return (
