@@ -4,14 +4,17 @@ import { useMemo, useState } from "react";
 import { Cart } from "@/components/pos/Cart";
 import { ProductGrid } from "@/components/pos/ProductGrid";
 import { ProductSearchFilters } from "@/components/pos/ProductSearchFilters";
+import { SaleSummary } from "@/components/pos/SaleSummary";
 import { CartProvider, useCart } from "@/lib/contexts/CartContext";
 import { useProducts } from "@/lib/contexts/ProductsContext";
+import { useToast } from "@/lib/contexts/ToastContext";
 import { EMPTY_PRODUCT_FILTERS, filterProducts } from "@/lib/domain/productFilters";
-import type { Product } from "@/types/domain";
+import type { Product, Sale } from "@/types/domain";
 
 function PosContent() {
-  const { items: products, loading } = useProducts();
+  const { items: products, loading, refresh } = useProducts();
   const { dispatch } = useCart();
+  const { showToast } = useToast();
   const [filters, setFilters] = useState(EMPTY_PRODUCT_FILTERS);
 
   const filtered = useMemo(() => filterProducts(products, filters), [products, filters]);
@@ -20,8 +23,13 @@ function PosContent() {
     dispatch({ type: "ADD_ITEM", product });
   }
 
+  async function handleSaleCompleted(sale: Sale) {
+    await refresh();
+    showToast(`Venta ${sale.correlativo} registrada`);
+  }
+
   return (
-    <div className="mx-auto grid max-w-6xl gap-4 p-6 lg:grid-cols-[1fr_320px]">
+    <div className="mx-auto grid max-w-6xl gap-4 p-6 lg:grid-cols-[1fr_340px]">
       <div>
         <h1 className="mb-4 text-xl font-semibold text-slate-800">Punto de Venta</h1>
         <div className="mb-4">
@@ -33,8 +41,9 @@ function PosContent() {
           <ProductGrid products={filtered} onSelect={handleSelect} />
         )}
       </div>
-      <div>
+      <div className="flex flex-col gap-4">
         <Cart />
+        <SaleSummary onCompleted={handleSaleCompleted} />
       </div>
     </div>
   );
