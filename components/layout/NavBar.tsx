@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const NAV_ITEMS = [
   { href: "/", label: "Inicio" },
   { href: "/pos", label: "Punto de Venta" },
+  { href: "/ventas", label: "Ventas" },
   { href: "/marcas", label: "Marcas" },
   { href: "/categorias", label: "Categorías" },
   { href: "/productos", label: "Productos" },

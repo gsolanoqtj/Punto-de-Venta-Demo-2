@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { salesRepository } from "@/lib/repositories";
 import type { Sale } from "@/types/domain";
+import { CreditPaymentTracker } from "./CreditPaymentTracker";
 import { TicketPrintView } from "./TicketPrintView";
 
 export function TicketDetail() {
@@ -32,5 +33,10 @@ export function TicketDetail() {
     return <p className="p-6 text-sm text-slate-500">Cargando...</p>;
   }
 
-  return <TicketPrintView sale={sale!} />;
+  return (
+    <div>
+      <TicketPrintView sale={sale!} />
+      {sale!.credito && <CreditPaymentTracker sale={sale!} onUpdated={setSale} />}
+    </div>
+  );
 }
