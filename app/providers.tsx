@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BrandsProvider } from "@/lib/contexts/BrandsContext";
 import { CategoriesProvider } from "@/lib/contexts/CategoriesContext";
+import { ProductsProvider } from "@/lib/contexts/ProductsContext";
 import { ToastProvider } from "@/lib/contexts/ToastContext";
 import { initStorage } from "@/lib/storage";
 import { ToastStack } from "@/components/ui/Toast";
@@ -20,8 +21,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <ToastProvider>
       <BrandsProvider>
         <CategoriesProvider>
-          {children}
-          <ToastStack />
+          <ProductsProvider>
+            {children}
+            <ToastStack />
+          </ProductsProvider>
         </CategoriesProvider>
       </BrandsProvider>
     </ToastProvider>
