@@ -1,19 +1,23 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import type { ClientFormValues } from "@/lib/domain/clientForm";
 import { TIPO_DOCUMENTO_LABELS } from "@/lib/domain/labels";
 import { TipoDocumento } from "@/types/enums";
+import { DocumentLookupButton } from "./DocumentLookupButton";
 
 interface ClientFormFieldsProps {
   values: ClientFormValues;
   onChange: (values: ClientFormValues) => void;
-  documentNumberExtra?: ReactNode;
+  enableLookup?: boolean;
 }
 
-export function ClientFormFields({ values, onChange, documentNumberExtra }: ClientFormFieldsProps) {
+export function ClientFormFields({
+  values,
+  onChange,
+  enableLookup = true,
+}: ClientFormFieldsProps) {
   const isRuc = values.tipoDocumento === TipoDocumento.RUC;
 
   function set<K extends keyof ClientFormValues>(key: K, value: ClientFormValues[K]) {
@@ -39,7 +43,21 @@ export function ClientFormFields({ values, onChange, documentNumberExtra }: Clie
             onChange={(e) => set("numeroDocumento", e.target.value)}
           />
         </div>
-        {documentNumberExtra}
+        {enableLookup && (
+          <DocumentLookupButton
+            tipoDocumento={values.tipoDocumento}
+            numeroDocumento={values.numeroDocumento}
+            onFound={(result) =>
+              onChange({
+                ...values,
+                nombres: result.nombres ?? values.nombres,
+                apellidos: result.apellidos ?? values.apellidos,
+                razonSocial: result.razonSocial ?? values.razonSocial,
+                direccion: result.direccion ?? values.direccion,
+              })
+            }
+          />
+        )}
       </div>
       {isRuc ? (
         <Input

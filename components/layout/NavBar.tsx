@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/categorias", label: "Categorías" },
   { href: "/productos", label: "Productos" },
   { href: "/clientes", label: "Clientes" },
+  { href: "/configuracion", label: "Configuración" },
 ];
 
 export function NavBar() {

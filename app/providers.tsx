@@ -5,6 +5,7 @@ import { BrandsProvider } from "@/lib/contexts/BrandsContext";
 import { CategoriesProvider } from "@/lib/contexts/CategoriesContext";
 import { ClientsProvider } from "@/lib/contexts/ClientsContext";
 import { ProductsProvider } from "@/lib/contexts/ProductsContext";
+import { SettingsProvider } from "@/lib/contexts/SettingsContext";
 import { ToastProvider } from "@/lib/contexts/ToastContext";
 import { initStorage } from "@/lib/storage";
 import { ToastStack } from "@/components/ui/Toast";
@@ -20,16 +21,18 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <ToastProvider>
-      <BrandsProvider>
-        <CategoriesProvider>
-          <ProductsProvider>
-            <ClientsProvider>
-              {children}
-              <ToastStack />
-            </ClientsProvider>
-          </ProductsProvider>
-        </CategoriesProvider>
-      </BrandsProvider>
+      <SettingsProvider>
+        <BrandsProvider>
+          <CategoriesProvider>
+            <ProductsProvider>
+              <ClientsProvider>
+                {children}
+                <ToastStack />
+              </ClientsProvider>
+            </ProductsProvider>
+          </CategoriesProvider>
+        </BrandsProvider>
+      </SettingsProvider>
     </ToastProvider>
   );
 }
