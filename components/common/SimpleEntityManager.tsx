@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckCircle2, Circle, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -117,7 +118,10 @@ export function SimpleEntityManager<T extends SimpleEntity>({
     <div className="mx-auto max-w-4xl p-6">
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-xl font-semibold text-slate-800">{title}</h1>
-        <Button onClick={openCreateModal}>+ Nueva {singularLabel.toLowerCase()}</Button>
+        <Button onClick={openCreateModal}>
+          <Plus className="h-4 w-4" />
+          Nueva {singularLabel.toLowerCase()}
+        </Button>
       </div>
 
       {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
@@ -145,22 +149,35 @@ export function SimpleEntityManager<T extends SimpleEntity>({
                 <TableCell className="text-slate-500">{item.description || "—"}</TableCell>
                 <TableCell>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
                       item.active
                         ? "bg-emerald-100 text-emerald-700"
                         : "bg-slate-100 text-slate-500"
                     }`}
                   >
+                    {item.active ? (
+                      <CheckCircle2 className="h-3 w-3" />
+                    ) : (
+                      <Circle className="h-3 w-3" />
+                    )}
                     {item.active ? "Activo" : "Inactivo"}
                   </span>
                 </TableCell>
                 <TableCell>
                   <div className="flex justify-end gap-2">
-                    <Button variant="ghost" onClick={() => openEditModal(item)}>
-                      Editar
+                    <Button
+                      variant="ghost"
+                      aria-label={`Editar ${item.name}`}
+                      onClick={() => openEditModal(item)}
+                    >
+                      <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" onClick={() => setDeleteTarget(item)}>
-                      Eliminar
+                    <Button
+                      variant="ghost"
+                      aria-label={`Eliminar ${item.name}`}
+                      onClick={() => setDeleteTarget(item)}
+                    >
+                      <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </TableCell>

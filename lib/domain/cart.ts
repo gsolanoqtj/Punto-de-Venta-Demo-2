@@ -4,6 +4,8 @@ export interface CartLine {
   productId: string;
   productName: string;
   sku: string;
+  /** Optional — only used for the category color dot in the cart UI. */
+  categoryId?: string;
   unitPrice: number;
   overridePrice?: number;
   quantity: number;
@@ -35,6 +37,7 @@ export function cartReducer(state: CartLine[], action: CartAction): CartLine[] {
         productId: action.product.id,
         productName: action.product.name,
         sku: action.product.sku,
+        categoryId: action.product.categoryId,
         unitPrice: action.product.price,
         quantity: 1,
         maxStock: action.product.stock,

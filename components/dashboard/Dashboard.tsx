@@ -1,13 +1,13 @@
 "use client";
 
+import { AlertTriangle, Banknote, Clock, PackageX, Receipt } from "lucide-react";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, type ComponentType } from "react";
+import { LOW_STOCK_THRESHOLD } from "@/lib/domain/constants";
 import { useProducts } from "@/lib/contexts/ProductsContext";
 import { useSales } from "@/lib/contexts/SalesContext";
 import { formatMoney } from "@/lib/utils/money";
 import { SaleStatus } from "@/types/enums";
-
-const LOW_STOCK_THRESHOLD = 5;
 
 function isToday(isoDate: string): boolean {
   const date = new Date(isoDate);
@@ -19,11 +19,25 @@ function isToday(isoDate: string): boolean {
   );
 }
 
-function StatCard({ label, value }: { label: string; value: string }) {
+interface StatCardProps {
+  label: string;
+  value: string;
+  icon: ComponentType<{ className?: string }>;
+  accent: string;
+}
+
+function StatCard({ label, value, icon: Icon, accent }: StatCardProps) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <p className="text-xs text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-800">{value}</p>
+    <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-4">
+      <div
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-50 ${accent}`}
+      >
+        <Icon className="h-5 w-5" />
+      </div>
+      <div>
+        <p className="text-xs text-slate-500">{label}</p>
+        <p className="mt-0.5 text-2xl font-semibold text-slate-800">{value}</p>
+      </div>
     </div>
   );
 }
@@ -57,14 +71,32 @@ export function Dashboard() {
       ) : (
         <>
           <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <StatCard label="Ventas de hoy" value={String(todaySales.length)} />
-            <StatCard label="Total vendido hoy" value={formatMoney(todayTotal)} />
-            <StatCard label="Créditos pendientes" value={String(pendingCredits.length)} />
+            <StatCard
+              label="Ventas de hoy"
+              value={String(todaySales.length)}
+              icon={Receipt}
+              accent="text-indigo-600"
+            />
+            <StatCard
+              label="Total vendido hoy"
+              value={formatMoney(todayTotal)}
+              icon={Banknote}
+              accent="text-emerald-600"
+            />
+            <StatCard
+              label="Créditos pendientes"
+              value={String(pendingCredits.length)}
+              icon={Clock}
+              accent="text-amber-600"
+            />
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section className="rounded-lg border border-slate-200 bg-white p-4">
-              <h2 className="mb-2 text-sm font-semibold text-slate-800">Stock bajo</h2>
+              <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
+                <PackageX className="h-4 w-4 text-red-500" />
+                Stock bajo
+              </h2>
               {lowStockProducts.length === 0 ? (
                 <p className="text-sm text-slate-500">
                   Todos los productos tienen stock suficiente.
@@ -88,7 +120,10 @@ export function Dashboard() {
             </section>
 
             <section className="rounded-lg border border-slate-200 bg-white p-4">
-              <h2 className="mb-2 text-sm font-semibold text-slate-800">Créditos pendientes</h2>
+              <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
+                <AlertTriangle className="h-4 w-4 text-amber-500" />
+                Créditos pendientes
+              </h2>
               {pendingCredits.length === 0 ? (
                 <p className="text-sm text-slate-500">No hay créditos pendientes.</p>
               ) : (

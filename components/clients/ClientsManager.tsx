@@ -1,5 +1,6 @@
 "use client";
 
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
@@ -87,7 +88,10 @@ export function ClientsManager() {
     <div className="mx-auto max-w-5xl p-6">
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-xl font-semibold text-slate-800">Clientes</h1>
-        <Button onClick={openCreateModal}>+ Nuevo cliente</Button>
+        <Button onClick={openCreateModal}>
+          <Plus className="h-4 w-4" />
+          Nuevo cliente
+        </Button>
       </div>
 
       {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
@@ -120,15 +124,20 @@ export function ClientsManager() {
                 <TableCell className="text-slate-500">{client.direccion || "—"}</TableCell>
                 <TableCell>
                   <div className="flex justify-end gap-2">
-                    <Button variant="ghost" onClick={() => openEditModal(client)}>
-                      Editar
+                    <Button
+                      variant="ghost"
+                      aria-label={`Editar ${getClientDisplayName(client)}`}
+                      onClick={() => openEditModal(client)}
+                    >
+                      <Pencil className="h-4 w-4" />
                     </Button>
                     <Button
                       variant="ghost"
+                      aria-label={`Eliminar ${getClientDisplayName(client)}`}
                       disabled={client.id === VARIOS_CLIENT_ID}
                       onClick={() => setDeleteTarget(client)}
                     >
-                      Eliminar
+                      <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </TableCell>

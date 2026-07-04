@@ -1,5 +1,6 @@
 "use client";
 
+import { Boxes, CheckCircle2, Circle, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -19,6 +20,7 @@ import { useCategories } from "@/lib/contexts/CategoriesContext";
 import { useProducts } from "@/lib/contexts/ProductsContext";
 import { useToast } from "@/lib/contexts/ToastContext";
 import { productsRepository } from "@/lib/repositories";
+import { getCategoryColor } from "@/lib/utils/categoryColor";
 import { formatMoney } from "@/lib/utils/money";
 import type { Product } from "@/types/domain";
 
@@ -156,7 +158,8 @@ export function ProductsManager() {
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-xl font-semibold text-slate-800">Productos</h1>
         <Button onClick={openCreateModal} disabled={brands.length === 0 || categories.length === 0}>
-          + Nuevo producto
+          <Plus className="h-4 w-4" />
+          Nuevo producto
         </Button>
       </div>
 
@@ -192,7 +195,15 @@ export function ProductsManager() {
                 <TableCell className="text-slate-500">{product.sku}</TableCell>
                 <TableCell className="font-medium text-slate-800">{product.name}</TableCell>
                 <TableCell className="text-slate-500">{brandName(product.brandId)}</TableCell>
-                <TableCell className="text-slate-500">{categoryName(product.categoryId)}</TableCell>
+                <TableCell className="text-slate-500">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      className={`h-2 w-2 shrink-0 rounded-full ${getCategoryColor(product.categoryId).dot}`}
+                      aria-hidden="true"
+                    />
+                    {categoryName(product.categoryId)}
+                  </span>
+                </TableCell>
                 <TableCell>{formatMoney(product.price)}</TableCell>
                 <TableCell
                   className={product.stock === 0 ? "font-medium text-red-600" : "text-slate-700"}
@@ -201,25 +212,42 @@ export function ProductsManager() {
                 </TableCell>
                 <TableCell>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
                       product.active
                         ? "bg-emerald-100 text-emerald-700"
                         : "bg-slate-100 text-slate-500"
                     }`}
                   >
+                    {product.active ? (
+                      <CheckCircle2 className="h-3 w-3" />
+                    ) : (
+                      <Circle className="h-3 w-3" />
+                    )}
                     {product.active ? "Activo" : "Inactivo"}
                   </span>
                 </TableCell>
                 <TableCell>
                   <div className="flex justify-end gap-2">
-                    <Button variant="ghost" onClick={() => openStockModal(product)}>
-                      Stock
+                    <Button
+                      variant="ghost"
+                      aria-label={`Ajustar stock de ${product.name}`}
+                      onClick={() => openStockModal(product)}
+                    >
+                      <Boxes className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" onClick={() => openEditModal(product)}>
-                      Editar
+                    <Button
+                      variant="ghost"
+                      aria-label={`Editar ${product.name}`}
+                      onClick={() => openEditModal(product)}
+                    >
+                      <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" onClick={() => setDeleteTarget(product)}>
-                      Eliminar
+                    <Button
+                      variant="ghost"
+                      aria-label={`Eliminar ${product.name}`}
+                      onClick={() => setDeleteTarget(product)}
+                    >
+                      <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </TableCell>
