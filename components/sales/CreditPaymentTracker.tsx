@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertTriangle, CalendarClock, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NumberInput } from "@/components/ui/NumberInput";
@@ -51,8 +52,14 @@ export function CreditPaymentTracker({ sale, onUpdated }: CreditPaymentTrackerPr
 
   return (
     <div className="mx-auto mt-4 max-w-md rounded-lg border border-slate-200 bg-white p-4">
-      <h2 className="mb-2 text-sm font-semibold text-slate-800">Crédito</h2>
-      <p className={`mb-1 text-sm ${overdue ? "font-medium text-red-600" : "text-slate-600"}`}>
+      <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
+        <CalendarClock className="h-4 w-4 text-slate-500" />
+        Crédito
+      </h2>
+      <p
+        className={`mb-1 flex items-center gap-1.5 text-sm ${overdue ? "font-medium text-red-600" : "text-slate-600"}`}
+      >
+        {overdue && <AlertTriangle className="h-4 w-4 shrink-0" />}
         Vence: {credito.fechaVencimiento}
         {overdue && " (vencido)"}
       </p>
@@ -89,7 +96,10 @@ export function CreditPaymentTracker({ sale, onUpdated }: CreditPaymentTrackerPr
           </Button>
         </div>
       ) : (
-        <p className="text-sm font-medium text-emerald-600">Crédito pagado en su totalidad</p>
+        <p className="flex items-center gap-1.5 text-sm font-medium text-emerald-600">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          Crédito pagado en su totalidad
+        </p>
       )}
     </div>
   );

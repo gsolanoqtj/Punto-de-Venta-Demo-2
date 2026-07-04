@@ -1,7 +1,8 @@
 "use client";
 
+import { BadgeCheck, CheckCircle2, Clock, Eye, Search } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ComponentType } from "react";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import {
@@ -29,6 +30,12 @@ const STATUS_STYLES: Record<SaleStatus, string> = {
   [SaleStatus.COMPLETADA]: "bg-emerald-100 text-emerald-700",
   [SaleStatus.PENDIENTE]: "bg-amber-100 text-amber-700",
   [SaleStatus.PAGADA]: "bg-slate-100 text-slate-600",
+};
+
+const STATUS_ICONS: Record<SaleStatus, ComponentType<{ className?: string }>> = {
+  [SaleStatus.COMPLETADA]: CheckCircle2,
+  [SaleStatus.PENDIENTE]: Clock,
+  [SaleStatus.PAGADA]: BadgeCheck,
 };
 
 export function SalesList() {
@@ -65,6 +72,7 @@ export function SalesList() {
           <Input
             label="Buscar"
             placeholder="Correlativo o cliente..."
+            icon={<Search className="h-4 w-4" />}
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
@@ -112,17 +120,24 @@ export function SalesList() {
                 <TableCell className="text-slate-500">{TIPO_PAGO_LABELS[sale.tipoPago]}</TableCell>
                 <TableCell>{formatMoney(sale.total)}</TableCell>
                 <TableCell>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[sale.status]}`}
-                  >
-                    {STATUS_LABELS[sale.status]}
-                  </span>
+                  {(() => {
+                    const StatusIcon = STATUS_ICONS[sale.status];
+                    return (
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[sale.status]}`}
+                      >
+                        <StatusIcon className="h-3 w-3" />
+                        {STATUS_LABELS[sale.status]}
+                      </span>
+                    );
+                  })()}
                 </TableCell>
                 <TableCell>
                   <Link
                     href={`/ventas/detalle?id=${sale.id}`}
-                    className="text-sm text-indigo-600 underline"
+                    className="inline-flex items-center gap-1 text-sm text-indigo-600 hover:underline"
                   >
+                    <Eye className="h-4 w-4" />
                     Ver
                   </Link>
                 </TableCell>

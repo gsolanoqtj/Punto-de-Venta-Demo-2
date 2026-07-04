@@ -14,12 +14,16 @@ import type { Product, Sale } from "@/types/domain";
 
 function PosContent() {
   const { items: products, loading, refresh } = useProducts();
-  const { dispatch } = useCart();
+  const { lines, dispatch } = useCart();
   const { showToast } = useToast();
   const router = useRouter();
   const [filters, setFilters] = useState(EMPTY_PRODUCT_FILTERS);
 
   const filtered = useMemo(() => filterProducts(products, filters), [products, filters]);
+  const cartQuantities = useMemo(
+    () => Object.fromEntries(lines.map((line) => [line.productId, line.quantity])),
+    [lines],
+  );
 
   function handleSelect(product: Product) {
     dispatch({ type: "ADD_ITEM", product });
@@ -41,10 +45,10 @@ function PosContent() {
         {loading ? (
           <p className="text-sm text-slate-500">Cargando...</p>
         ) : (
-          <ProductGrid products={filtered} onSelect={handleSelect} />
+          <ProductGrid products={filtered} cartQuantities={cartQuantities} onSelect={handleSelect} />
         )}
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
         <Cart />
         <SaleSummary onCompleted={handleSaleCompleted} />
       </div>

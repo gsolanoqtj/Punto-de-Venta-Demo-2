@@ -1,5 +1,6 @@
 "use client";
 
+import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useClients } from "@/lib/contexts/ClientsContext";
 import { METODO_PAGO_LABELS, TIPO_COMPROBANTE_LABELS, TIPO_PAGO_LABELS } from "@/lib/domain/labels";
@@ -19,7 +20,10 @@ export function TicketPrintView({ sale }: TicketPrintViewProps) {
   return (
     <div className="mx-auto max-w-md p-6">
       <div className="no-print mb-4 flex justify-end">
-        <Button onClick={() => window.print()}>Imprimir</Button>
+        <Button onClick={() => window.print()}>
+          <Printer className="h-4 w-4" />
+          Imprimir
+        </Button>
       </div>
       <div className="rounded-lg border border-slate-200 bg-white p-6 font-mono text-sm">
         <div className="mb-4 text-center">

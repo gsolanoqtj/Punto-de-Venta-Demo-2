@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/lib/contexts/CartContext";
@@ -76,32 +77,48 @@ export function SaleSummary({ onCompleted }: SaleSummaryProps) {
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4">
-      <h2 className="text-sm font-semibold text-slate-800">Datos de la venta</h2>
+    <div className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex flex-col gap-4 p-4">
+        <h2 className="text-sm font-semibold text-slate-800">Datos de la venta</h2>
 
-      <ComprobanteSelector value={tipoComprobante} onChange={handleTipoComprobanteChange} />
-      <ClientPicker tipoComprobante={tipoComprobante} clientId={clientId} onChange={setClientId} />
-      <PaymentTypeSelector value={tipoPago} onChange={handleTipoPagoChange} />
+        <ComprobanteSelector value={tipoComprobante} onChange={handleTipoComprobanteChange} />
+        <ClientPicker tipoComprobante={tipoComprobante} clientId={clientId} onChange={setClientId} />
+        <PaymentTypeSelector value={tipoPago} onChange={handleTipoPagoChange} />
 
-      {tipoPago === TipoPago.CONTADO ? (
-        <PaymentMethodsSplitEditor total={total} payments={metodos} onChange={setMetodos} />
-      ) : (
-        <CreditDueDateField value={fechaVencimiento} onChange={setFechaVencimiento} />
-      )}
+        {tipoPago === TipoPago.CONTADO ? (
+          <PaymentMethodsSplitEditor total={total} payments={metodos} onChange={setMetodos} />
+        ) : (
+          <CreditDueDateField value={fechaVencimiento} onChange={setFechaVencimiento} />
+        )}
 
-      {error ? (
-        <p className="text-xs text-red-600">{error}</p>
-      ) : (
-        validationError && <p className="text-xs text-amber-600">{validationError}</p>
-      )}
+        {error && (
+          <p className="flex items-center gap-1.5 text-xs text-red-600">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+            {error}
+          </p>
+        )}
+      </div>
 
-      <Button
-        onClick={handleSubmit}
-        disabled={!!validationError || submitting}
-        className="justify-center"
-      >
-        {submitting ? "Procesando..." : `Completar venta — ${formatMoney(total)}`}
-      </Button>
+      <div className="sticky bottom-0 flex flex-col gap-2 border-t border-slate-200 bg-white p-4">
+        {!error && validationError && (
+          <p className="flex items-center gap-1.5 text-xs text-amber-600">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+            {validationError}
+          </p>
+        )}
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-medium text-slate-600">Total a cobrar</span>
+          <span className="text-xl font-bold text-slate-900">{formatMoney(total)}</span>
+        </div>
+        <Button
+          onClick={handleSubmit}
+          disabled={!!validationError || submitting}
+          className="justify-center"
+        >
+          {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+          {submitting ? "Procesando..." : "Completar venta"}
+        </Button>
+      </div>
     </div>
   );
 }

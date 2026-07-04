@@ -1,5 +1,6 @@
 "use client";
 
+import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Input } from "@/components/ui/Input";
@@ -8,6 +9,7 @@ import { Select } from "@/components/ui/Select";
 import { useBrands } from "@/lib/contexts/BrandsContext";
 import { useCategories } from "@/lib/contexts/CategoriesContext";
 import { EMPTY_PRODUCT_FILTERS, type ProductFilters } from "@/lib/domain/productFilters";
+import { getCategoryColor } from "@/lib/utils/categoryColor";
 
 interface ProductSearchFiltersProps {
   filters: ProductFilters;
@@ -25,6 +27,7 @@ export function ProductSearchFilters({ filters, onChange }: ProductSearchFilters
           <Input
             label="Buscar"
             placeholder="Nombre o SKU..."
+            icon={<Search className="h-4 w-4" />}
             value={filters.text}
             onChange={(e) => onChange({ ...filters, text: e.target.value })}
           />
@@ -57,6 +60,7 @@ export function ProductSearchFilters({ filters, onChange }: ProductSearchFilters
           />
         </div>
         <Button variant="ghost" onClick={() => onChange(EMPTY_PRODUCT_FILTERS)}>
+          <X className="h-4 w-4" />
           Limpiar filtros
         </Button>
       </div>
@@ -67,6 +71,7 @@ export function ProductSearchFilters({ filters, onChange }: ProductSearchFilters
               key={category.id}
               label={category.name}
               selected={filters.categoryId === category.id}
+              dotClassName={getCategoryColor(category.id).dot}
               onClick={() =>
                 onChange({
                   ...filters,
